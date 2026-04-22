@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rocky Gesture Meme</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__title">Rocky Gesture Meme</div>
+      <div class="header__meta">
+        <span id="status" class="status">Initializing…</span>
+        <span id="health" class="status"></span>
+        <button id="toggleKiosk" class="btn" type="button">Fullscreen</button>
+        <button id="toggleRecord" class="btn" type="button">Record</button>
+        <button id="toggleDebug" class="btn" type="button">Debug: off</button>
+      </div>
+    </header>
+    <div id="startupError" class="startupError">
+      If you’re stuck on “Initializing…”, this box will show startup errors after refresh.
+    </div>
+    <div id="recBadge" class="recBadge" aria-live="polite">
+      <span class="recDot"></span>
+      REC
+    </div>
+    <script>
+      // If this never changes, the page isn't loading scripts at all.
+      document.getElementById("status").textContent = "Loading scripts…";
+    </script>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel__title">You</div>
+        <div class="stage stage--webcam">
+          <video id="webcam" class="stage__video" autoplay playsinline muted></video>
+          <canvas id="overlay" class="stage__overlay"></canvas>
+        </div>
+        <div class="hud">
+          <div class="hud__row">
+            <div class="badge">
+              <div class="badge__label">Gesture</div>
+              <div id="gesture" class="badge__value">—</div>
+            </div>
+            <div class="badge">
+              <div class="badge__label">Confidence</div>
+              <div id="confidence" class="badge__value">—</div>
+            </div>
+          </div>
+          <div id="debugPanel" class="debug hidden">
+            <div class="debug__title">Debug</div>
+            <div class="trainer">
+              <div class="trainer__row">
+                <label class="trainer__label">
+                  Label
+                  <input id="trainLabel" class="trainer__input" placeholder="e.g. my_gesture" />
+                </label>
+                <button id="addLabel" class="btn" type="button">Add</button>
+                <button id="recordSample" class="btn" type="button">Record</button>
+              </div>
+              <div class="trainer__row trainer__row--small">
+                <span id="trainStatus" class="trainer__status">No custom gestures yet.</span>
+                <button id="clearDataset" class="btn" type="button">Clear</button>
+                <button id="exportDataset" class="btn" type="button">Export</button>
+                <button id="importDataset" class="btn" type="button">Import</button>
+              </div>
+              <div class="trainer__row trainer__row--small">
+                <label class="trainer__label">
+                  Rotate-normalize
+                  <input id="optRotate" type="checkbox" />
+                </label>
+                <label class="trainer__label">
+                  Mirror-left
+                  <input id="optMirror" type="checkbox" />
+                </label>
+              </div>
+              <div id="labels" class="trainer__labels"></div>
+            </div>
+            <pre id="debugText" class="debug__text"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__title">Rocky</div>
+        <div class="stage stage--rocky">
+          <img id="rockyGif" class="stage__gif" alt="Rocky meme GIF" />
+          <div id="subtitle" class="subtitle" aria-live="polite"></div>
+        </div>
+        <div class="help">
+          <div class="help__title">Gestures (v1)</div>
+          <ul id="gestureList" class="help__list"></ul>
+          <div class="help__note">
+            Tip: keep your hand fully visible and steady for a moment.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        If the camera doesn’t start, allow permissions and reload.
+      </div>
+    </footer>
+
+    <!-- MediaPipe UMD bundles (load as globals, not ESM) -->
+    <script src="./node_modules/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="./node_modules/@mediapipe/hands/hands.js"></script>
+    <script src="./node_modules/@mediapipe/camera_utils/camera_utils.js"></script>
+
+    <script type="module">
+      import("./src/main.js?v=4").catch((e) => {
+        const box = document.getElementById("startupError");
+        const status = document.getElementById("status");
+        status.textContent = "Script load failed";
+        box.textContent =
+          "Failed to load ./src/main.js (module).\n\n" +
+          (e && (e.stack || e.message) ? e.stack || e.message : String(e));
+      });
+    </script>
+  </body>
+</html>

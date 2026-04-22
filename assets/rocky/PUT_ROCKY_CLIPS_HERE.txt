@@ -1,0 +1,11 @@
+Put your short meme GIFs in this folder.
+
+Expected filenames for the default mapping (you can change `web/src/memes.js`):
+- open_palm.gif
+- fist.gif
+- thumbs_up.gif
+- peace.gif
+- point_right.gif
+- point_left.gif
+
+Tip: smaller GIFs load faster. If a GIF is huge, convert it to a smaller one (or use WebP).
